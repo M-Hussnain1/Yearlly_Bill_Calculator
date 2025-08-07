@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Calculator</title>
+    <link rel="stylesheet" href="stylebill.css">
+</head>
+<body>
+    <h1>Yearly Bill Calculator</h1>
+    <div class="containor">
+        <label for="Month">Month</label>
+        <input type="text" name="month" id="month" placeholder="Enter Month..." required>
+        <label for="Units">Units</label>
+        <input type="number" name="units" id="units" placeholder="Enter Consumed Units.." required>
+        <button onclick="addMonth()">Add to List</button>
+    </div>
+    <div class="containor1" >
+        <button onclick="showTable()">Show Details</button>
+        <table id="BillTable">
+            <tr>
+                <th>Month</th>
+                <th>Units</th>
+                <th>Price Per Unit</th>
+                <th>Total Price</th>
+            </tr>
+        </table>
+    </div>
+    <script>
+        let data = []
+        function addMonth(){
+            let month = document.getElementById("month").value;
+            let units = Number(document.getElementById("units").value);
+
+            if (month === "" || units <= 0){
+                alert("Please Enter write values!")
+                return
+            }
+            data.push({month: month, units: units});
+            console.log("Data Array after adding : ",data)
+
+            document.getElementById("month").value = "";
+            document.getElementById("units").value = "";
+        }
+        function showTable(){
+            let table = document.getElementById("BillTable");
+            table.innerHTML = `
+                 <tr>
+                    <th>Month</th>
+                    <th>Units</th>
+                    <th>Price Per Unit</th>
+                    <th>Total Price</th>
+                </tr>
+            `;
+            let totalBill = 0;
+
+            data.forEach(item =>{
+                let pricePerUnit = getPrice(item.units);
+                let total = pricePerUnit * item.units;
+                totalBill += total;
+
+                table.innerHTML += `
+                <tr>
+                    <th>${item.month}</th>
+                    <th>${item.units}</th>
+                    <th>${pricePerUnit}</th>
+                    <th>${total}</th>
+                </tr>
+            `;
+            });
+            table.innerHTML += `
+                <tr>
+                    <th colspan="3">Total Months : ${data.length}</th>
+                    <th>${totalBill}</th>
+                </tr>
+            `;
+
+            
+        }
+        function getPrice(units){
+            if (units > 0 && units <= 100) return 15;
+            else if (units > 100 && units <= 200) return 20;
+            else if (units > 200 && units <= 300) return 30;
+            else return 45;
+        }
+    </script>
+</body>
+</html>
